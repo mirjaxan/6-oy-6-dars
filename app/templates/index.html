@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uz">
+    {% load static %}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Online Movies — Ro'yxat</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="brand">
+          <div class="logo">OM</div>
+          <div>
+            <h2 style="margin:0">Online Movies</h2>
+            <div style="color:var(--muted);font-size:13px">Sizning sevimli filmlaringiz</div>
+          </div>
+        </div>
+        <div class="nav">
+          <a class="button" href="">+ Movie qo'shish</a>
+        </div>
+      </div>
+      <div class="grid">
+        {% for i in items %}
+        <div class="card">  
+          <img class="poster" src="https://via.placeholder.com/400x600?text=Poster" alt="Poster" />
+          <h3>{{ i.title }}</h3>
+          <div class="meta">{{ i.year}}</div>
+          <div class="meta">{{   i.duration  }}</div>
+          <p style="color:var(--muted);font-size:14px">{{ i.desc }}</p>
+          <div class="actions">
+            <a class="small-btn" href="detail.html">View</a>
+            <a class="small-btn" href="update.html">Edit</a>
+            <a class="small-btn" href="delete.html">Delete</a>
+          </div>
+          
+        </div>
+        {% endfor %}
+      </div>
+      <div class="footer">© Online Movies — barcha huquqlar himoyalangan</div>
+    </div>
+  </body>
+</html>
